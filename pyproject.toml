@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+testpaths = ["packages/contracts/tests", "packages/backend/tests", "tests"]
+addopts = "-ra --import-mode=importlib"
+

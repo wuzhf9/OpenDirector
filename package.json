@@ -1,0 +1,31 @@
+{
+  "name": "opendirector-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.22.1 <25"
+  },
+  "workspaces": [
+    "apps/web",
+    "packages/contracts"
+  ],
+  "scripts": {
+    "contracts:generate": "python -m opendirector_contracts export && node packages/contracts/scripts/generate.mjs",
+    "contracts:check": "python -m opendirector_contracts check && python -m opendirector_contracts export --check && node packages/contracts/scripts/generate.mjs --check",
+    "typecheck": "npm run typecheck --workspace @opendirector/web",
+    "dev": "npm run dev --workspace @opendirector/web",
+    "build": "npm run contracts:check && npm run build --workspace @opendirector/web",
+    "test": "node --test --test-isolation=none packages/contracts/tests-js/*.test.mjs apps/web/tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "@vitejs/plugin-react": "6.2.1",
+    "json-schema-to-typescript": "16.0.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.6"
+  }
+}
